@@ -1,6 +1,6 @@
 "use client";
 
-import { login } from "@/lib/auth-action";
+import { login } from "@/lib/auth-actions";
 
 export function GithubSignInButton() {
   return (

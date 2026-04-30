@@ -1,13 +1,12 @@
 "use client";
 
-import { logout } from "@/lib/auth-action";
+import { logout } from "@/lib/auth-actions";
 import { Session } from "next-auth";
 import Link from "next/link";
 import { useState } from "react";
 
 export default function Navbar({ session }: { session: Session | null }) {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-
   return (
     <nav className="bg-slate-800 border-b border-slate-700 shadow-lg">
       <div className="max-w-7xl mx-auto px-4">
@@ -39,7 +38,10 @@ export default function Navbar({ session }: { session: Session | null }) {
                   Dashboard
                 </Link>
                 <div className="flex items-center space-x-2">
-                  <button onClick={logout} className="bg-primary text-background px-4 py-2 cursor-pointer rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                  <button
+                    onClick={logout}
+                    className="bg-primary text-background px-4 py-2 rounded-md cursor-pointer text-sm font-medium hover:bg-primary/90 transition-colors"
+                  >
                     Logout
                   </button>
                 </div>
@@ -55,6 +57,7 @@ export default function Navbar({ session }: { session: Session | null }) {
               </div>
             )}
           </div>
+
           <div className="md:hidden flex items-center">
             <button
               className="text-foreground hover:text-primary focus:outline-none focus:text-primary"
@@ -82,29 +85,41 @@ export default function Navbar({ session }: { session: Session | null }) {
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
               <Link
                 href="/events"
-                className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
+                className="text-foreground hover:text-primary px-3 py-2 rounded-md 
+              text-base block font-medium transition-colors"
               >
                 Events
               </Link>
               <Link
                 href="/events/create"
-                className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
+                className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors"
               >
                 Create Event
               </Link>
               <Link
                 href="/dashboard"
-                className="text-foreground hover:text-primary px-3 py-2 rounded-md text-base block font-medium transition-colors"
+                className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors"
               >
                 Dashboard
               </Link>
               <div className="flex items-center space-x-2">
-                <Link
-                  href="/login"
-                  className="bg-primary text-background px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
-                >
-                  Sign in with Github
-                </Link>
+                {session ? (
+                  <div className="flex items-center space-x-2">
+                    <button
+                      onClick={logout}
+                      className="bg-primary text-background px-4 py-2 rounded-md cursor-pointer text-sm font-medium hover:bg-primary/90 transition-colors"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="bg-primary text-background px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors"
+                  >
+                    Sign in with Github
+                  </Link>
+                )}
               </div>
             </div>
           </div>
